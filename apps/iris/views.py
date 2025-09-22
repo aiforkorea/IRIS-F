@@ -283,6 +283,7 @@ def confirm_result(result_id):
 
         result.confirmed_class = form.confirmed_class.data
         result.confirmed_at = datetime.now()
+        result.confirm = True
         db.session.commit()
         log_entry = UsageLog(
             user_id=current_user.id,
