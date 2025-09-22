@@ -2,7 +2,7 @@
 import csv
 from io import StringIO
 from flask import Flask, Response, flash, redirect, request, render_template, jsonify, abort, current_app, url_for, g
-import pickle, os
+import pickle, os, joblib
 import logging, functools
 from sqlalchemy import String, cast, desc, func, or_
 from sqlalchemy.orm import joinedload
@@ -17,8 +17,11 @@ from datetime import datetime, time, timedelta
 from apps.decorators import admin_required, expert_required
 from apps.config import Config
 MODEL_PATH = os.path.join(os.path.dirname(__file__), 'model.pkl')
-with open(MODEL_PATH, 'rb') as f:
-    model = pickle.load(f)
+# 1. pickle 이용 업로드
+#with open(MODEL_PATH, 'rb') as f:
+#    model = pickle.load(f)
+# 2. joblib 이용 업로드
+model = joblib.load(MODEL_PATH)
 TARGET_NAMES = ['setosa', 'versicolor', 'virginica']
 @iris.route('/services')
 @login_required

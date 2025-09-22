@@ -58,8 +58,8 @@ def create_app():   # factory 함수
     from .auth import auth
     from .admin import admin
     from .mypage import mypage
-    from .match import match            # 오류 발생
-    from .iris import iris
+    from .match import match            
+    from .iris import iris    # 오류 발생
 
     app.register_blueprint(main)
     app.register_blueprint(auth, url_prefix="/auth")

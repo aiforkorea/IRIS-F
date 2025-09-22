@@ -1,5 +1,6 @@
 # apps/iris/iris_model.py
 # 모델 준비 (최초 1회 실행) --> 1회 실행을 통한 iris/model.pkl 생성 및 model.pkl 추론 활용 
+# 1. pickle 이용
 #from sklearn.datasets import load_iris
 #from sklearn.linear_model import LogisticRegression
 #import pickle
@@ -8,7 +9,7 @@
 #model.fit(iris.data, iris.target)
 #with open('apps/iris/model.pkl', 'wb') as f:
 #    pickle.dump(model, f)
-# 함수화를 통한 model.pkl 수시 생성
+# 2. joblib + 함수화를 통한 model.pkl 수시 생성
 import joblib
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
