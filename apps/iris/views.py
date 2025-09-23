@@ -1,8 +1,7 @@
 # apps/iris/views.py
-import csv
+import csv, pickle, os, joblib
 from io import StringIO
 from flask import Flask, Response, flash, redirect, request, render_template, jsonify, abort, current_app, url_for, g
-import pickle, os, joblib
 import logging, functools
 from sqlalchemy import String, cast, desc, func, or_
 from sqlalchemy.orm import joinedload
@@ -169,7 +168,6 @@ def save_iris_data():
         db.session.commit()
         flash('추론 확인 및 관련 로그가 성공적으로 처리되었습니다.', 'success')
         return redirect(url_for('iris.iris_predict'))
-
     except Exception as e:
         db.session.rollback()
         flash(f'결과 입력 중 오류가 발생했습니다: {e}', 'danger')
@@ -186,8 +184,7 @@ def results():
     per_page = 10
     # 쿼리 기본 설정
     query = IrisResult.query
-    # CSRF 토큰을 처리할 폼 객체 생성
-    # 템플릿으로 이 폼들을 전달하여 각 폼에 CSRF 토큰이 포함되도록 합니다.
+    # CSRF 토큰을 처리할 폼 객체 생성, 템플릿으로 이 폼들을 전달하여 각 폼에 CSRF 토큰이 포함되도록 합니다.
     confirm_form = IrisResultConfirmForm()
     edit_form = IrisResultEditForm()
     delete_form = EmptyForm()
@@ -300,7 +297,6 @@ def confirm_result(result_id):
         )
         db.session.add(log_entry)
         db.session.commit()
-
         flash('추론 결과가 성공적으로 확인되었습니다.', 'success')
     else:
         # 폼 유효성 검사 실패 시
